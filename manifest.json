@@ -11,7 +11,7 @@
     "kv:write",
     "subscription:serve"
   ],
-  "version": "0.18.1",
+  "version": "0.18.2",
   "publisher": "latticenet",
   "signature_ed25519": "UqCtI25NWx1u6VmkueXr6Lpk0J45kem3FwHDhs11CBaxv7T/1gFox3IM4R2u2F3VZu1N1cdaFz+8QYXEzA3zAQ==",
   "bundle": {
