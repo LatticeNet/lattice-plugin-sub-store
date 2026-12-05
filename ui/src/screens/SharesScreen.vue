@@ -17,6 +17,7 @@ import {
   useOverlayEscape,
 } from "@latticenet/plugin-bridge/chassis";
 
+import AudienceMatrixPanel from "../components/AudienceMatrixPanel.vue";
 import LtManualCopy from "../components/lt/LtManualCopy.vue";
 import { KIND_COLLECTION, KIND_FILE, KIND_SUB, type SubStoreShareRow, type SubscriptionListItem } from "../client";
 import { copyText } from "../hostClipboard";
@@ -43,6 +44,14 @@ const chrome = useLensChrome();
 const search = chrome.search;
 // The side panel opens over this layer, and nothing else here answers Escape.
 useOverlayEscape();
+
+const sharedRecordIds = computed(() => {
+  const s = new Set<string>();
+  for (const sh of store.shares.value ?? []) {
+    if (sh.subscription_id && sh.enabled) s.add(sh.subscription_id);
+  }
+  return s;
+});
 
 interface ShareLine {
   share: SubStoreShareRow;
@@ -384,5 +393,13 @@ watch(host.init, (value) => {
         </PcTable>
       </div>
     </PcPanel>
+
+    <AudienceMatrixPanel
+      v-if="subs.items.value.length > 0"
+      :items="subs.items.value"
+      :shared-ids="sharedRecordIds"
+      :selected-id="chrome.openId.value ?? ''"
+      @select="(id) => chrome.openRecord(id)"
+    />
   </section>
 </template>
