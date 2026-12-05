@@ -11,6 +11,7 @@ import {
 } from "@latticenet/plugin-bridge/chassis";
 
 import AttentionList from "../components/AttentionList.vue";
+import AudienceMatrixPanel from "../components/AudienceMatrixPanel.vue";
 import LineageMap from "../components/LineageMap.vue";
 import { useHost } from "../host";
 import { t } from "../i18n";
@@ -136,6 +137,15 @@ const attention = computed<AttentionItem[]>(() =>
 
 const selected = ref("");
 
+const sharedRecordIds = computed(() => {
+  const s = new Set<string>();
+  const shares = (pipe.shareStore.shares.value ?? []) as Array<{ subscription_id?: string; revoked_at?: string }>;
+  for (const sh of shares) {
+    if (sh.subscription_id && !sh.revoked_at) s.add(sh.subscription_id);
+  }
+  return s;
+});
+
 function select(key: string): void {
   selected.value = key;
   if (key && pipe.item(key)) chrome.openRecord(key);
@@ -250,6 +260,13 @@ watch(host.init, (value) => {
         </PcPanelHeader>
         <LineageMap :lineage="pipe.lineage.value" :facts="pipe.chipFacts" :selected="selected" :attention="attentionNodes" @select="select" />
       </PcPanel>
+
+      <AudienceMatrixPanel
+        :items="pipe.items.value"
+        :shared-ids="sharedRecordIds"
+        :selected-id="selected"
+        @select="select"
+      />
     </template>
   </section>
 </template>

@@ -11,12 +11,12 @@
     "kv:write",
     "subscription:serve"
   ],
-  "version": "0.18.0",
+  "version": "0.18.1",
   "publisher": "latticenet",
-  "signature_ed25519": "5Gz/fm7SUxYYY9YuRDR7Z9YiYyiJqS9Cb5uFWEbu2gn9cA8KkQEQMYjCGXCCl+3qnvxZ//5G2Sb8WLWG/l/zBw==",
+  "signature_ed25519": "UqCtI25NWx1u6VmkueXr6Lpk0J45kem3FwHDhs11CBaxv7T/1gFox3IM4R2u2F3VZu1N1cdaFz+8QYXEzA3zAQ==",
   "bundle": {
     "format": "tar+gzip",
-    "digest_sha256": "714e73a7f315f88bc79c0ef5d9d6cf5ab9b70d8552c6a1cb3117ec1050f3a2c9"
+    "digest_sha256": "2cd7fe2efad5a9bbbeced0c2b707c36a8ae5f17ace02c6a17063a1f4c0e48210"
   },
   "runtime": {
     "protocol": "stdio-json-v2",
