@@ -15,13 +15,21 @@ const emit = defineEmits<{ select: [recordId: string] }>();
 
 const matrix = computed(() => buildAudienceMatrix(props.items, props.sharedIds));
 const hasMatrix = computed(() => matrix.value.audiences.length > 0 && matrix.value.platforms.length > 0);
+
+function cellTitle(aud: string, plat: string): string {
+  const cell = matrix.value.cells.get(`${aud}::${plat}`);
+  if (!cell) return "";
+  const state = cell.hasShare ? "served by a share" : "no share serves it";
+  const others = cell.variants.length ? `; also ${cell.variants.join(", ")}` : "";
+  return `${cell.name}, ${state}${others}`;
+}
 </script>
 
 <template>
-  <PcPanel v-if="hasMatrix || matrix.stealthWarnings.length" label="Audience & Client Profile Matrix">
+  <PcPanel v-if="hasMatrix || matrix.stealthWarnings.length" label="Profiles by audience and client">
     <PcPanelHeader
-      title="Audience × Client Platform Delivery Matrix"
-      description="Maps audience tiers (personal, openjobs, regional, novpn) across Mihomo, Stash, Loon, Egern, and Shadowrocket artifacts, plus stealth publishing posture."
+      title="Profiles by audience and client"
+      description="Each rendered profile file, placed by who it is for and which client loads it. A cell reads shared when a live share serves that file; unlisted files reach nobody."
     />
 
     <div v-if="matrix.stealthWarnings.length" class="stealth-warn-list">
@@ -48,10 +56,13 @@ const hasMatrix = computed(() => matrix.value.audiences.length > 0 && matrix.val
                 class="matrix-chip"
                 :data-active="selectedId === matrix.cells.get(`${aud}::${plat}`)!.recordId || undefined"
                 :data-shared="matrix.cells.get(`${aud}::${plat}`)!.hasShare || undefined"
+                :title="cellTitle(aud, plat)"
+                :aria-label="cellTitle(aud, plat)"
                 @click="emit('select', matrix.cells.get(`${aud}::${plat}`)!.recordId)"
               >
                 <span class="dot" />
                 <span>{{ matrix.cells.get(`${aud}::${plat}`)!.hasShare ? "shared" : "unlisted" }}</span>
+                <span v-if="matrix.cells.get(`${aud}::${plat}`)!.variants.length" class="matrix-variants">+{{ matrix.cells.get(`${aud}::${plat}`)!.variants.length }}</span>
               </button>
               <span v-else class="matrix-empty">-</span>
             </td>
@@ -122,5 +133,9 @@ const hasMatrix = computed(() => matrix.value.audiences.length > 0 && matrix.val
 }
 .matrix-empty {
   color: var(--muted-foreground, #888);
+}
+.matrix-variants {
+  color: var(--muted-foreground, #888);
+  font-variant-numeric: tabular-nums;
 }
 </style>

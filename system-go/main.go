@@ -34,7 +34,7 @@ import (
 const (
 	pluginID        = "latticenet.sub-store"
 	pluginName      = "Sub-Store companion"
-	pluginVersion   = "0.18.2"
+	pluginVersion   = "0.18.3"
 	maxExportLinks  = 10_000
 	maxExportBytes  = 1 << 20
 	maxLinkBytes    = 4 << 10
