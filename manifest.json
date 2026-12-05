@@ -13,10 +13,10 @@
   ],
   "version": "0.18.3",
   "publisher": "latticenet",
-  "signature_ed25519": "ZCZTGPbfyet6ZqDGtoMtvcI6/fJYnD5KLYKbhGjPF/RxNyZkxO7HCSdMXf2Mhnya1PpT3fg8mazYead14nT5Bg==",
+  "signature_ed25519": "rkWAcCSVMHZMNUMvSanrbKWkLD1lNakSNE7PM2zgalIdT9Rf3bss51mUubaVGn+ebSfU1infLMHtVGDsaUOeAQ==",
   "bundle": {
     "format": "tar+gzip",
-    "digest_sha256": "ff5ed16ca079c66c73dba50d829a19c44b03c12507a3c678ebc9fb098c7afd4e"
+    "digest_sha256": "4c4afb1e759660afe894e232d32c4d068f35a737b4d13bcb4da7557f9a716d6e"
   },
   "runtime": {
     "protocol": "stdio-json-v2",
