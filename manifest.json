@@ -13,7 +13,7 @@
   ],
   "version": "0.18.4",
   "publisher": "latticenet",
-  "signature_ed25519": "rkWAcCSVMHZMNUMvSanrbKWkLD1lNakSNE7PM2zgalIdT9Rf3bss51mUubaVGn+ebSfU1infLMHtVGDsaUOeAQ==",
+  "signature_ed25519": "6LQ7eNX+eial5zbmK7sCXQ0Et/CWfFt6HUS40mWCXcm5o0T2u3ujOg6xiIBhOuqHagT63X70gBHItdNmuyaiBw==",
   "bundle": {
     "format": "tar+gzip",
     "digest_sha256": "839b06131b659693c4ddb78d00f3e4c7b7a08ccc7f61abb51035a9965add29ef"
