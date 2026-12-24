@@ -245,7 +245,7 @@ for (const locale of LOCALES) {
 
       test("an expired provider, a flagged chain and long names each read as what they are", async ({ page }) => {
         await open(page, "&fixture=states&manifest=s1", "record-row", locale);
-        const expired = rowNamed(page, "openjobs-host-trojan").getByTestId("record-expired");
+        const expired = rowNamed(page, "workshop-host-trojan").getByTestId("record-expired");
         await expect(expired).toBeVisible();
         await expect(expired).toHaveText(await written(locale, () => t.provider.expiredAgo(2, formatDays(-2))));
         for (const name of ["lookahead-provider", "backreference-rename"]) {
@@ -340,8 +340,8 @@ for (const locale of LOCALES) {
 
       test("the row menu and the side panel keep their words whole, in the page's locale", async ({ page }) => {
         await open(page, "&fixture=states&manifest=s1", "record-row", locale);
-        const row = rowNamed(page, "openjobs-host-trojan");
-        await row.getByRole("button", { name: t.records.actionsFor("openjobs-host-trojan") }).click();
+        const row = rowNamed(page, "workshop-host-trojan");
+        await row.getByRole("button", { name: t.records.actionsFor("workshop-host-trojan") }).click();
         const menu = page.getByRole("menu");
         await menu.evaluate((el) => Promise.all(el.getAnimations().map((animation) => animation.finished)));
         expect(await cutAmong(page, [".rec-menu [role=menuitem]"])).toEqual([]);
@@ -439,7 +439,7 @@ for (const locale of LOCALES) {
       expect(await widerThanBox(gone.locator(".rec-kind-label"))).toBe(false);
       await expect(gone.getByTestId("record-missing")).toHaveText(t.records.fileGone);
       expect((await gone.boundingBox())!.height, "the marker on the second line keeps the row's height").toBeLessThanOrEqual(twoLines);
-      expect(await showsPrefix(rowNamed(page, "for-cdcd-egern").locator(".rec-kind-sub"), t.records.fileFrom("merge-cd-openjobs"))).toBe(true);
+      expect(await showsPrefix(rowNamed(page, "for-cdcd-egern").locator(".rec-kind-sub"), t.records.fileFrom("merge-ta-workshop"))).toBe(true);
 
       // Expiry and traffic: the date whole, the figure inside the cell, both
       // lines inside a row of the usual height.

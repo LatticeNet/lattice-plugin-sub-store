@@ -104,7 +104,7 @@ const CONFIG_TEMPLATE = [
   "",
 ].join("\n");
 
-const RULES_ONLY = "DOMAIN-SUFFIX,openjobs.internal,DIRECT\nDOMAIN-SUFFIX,metix.internal,DIRECT\nFINAL,DIRECT\n";
+const RULES_ONLY = "DOMAIN-SUFFIX,workshop.internal,DIRECT\nDOMAIN-SUFFIX,team-b.internal,DIRECT\nFINAL,DIRECT\n";
 
 function file(name: string, nodeSource: string | undefined, extra: Partial<StoredRecord> = {}): StoredRecord {
   const plain = !nodeSource;
@@ -122,20 +122,20 @@ function file(name: string, nodeSource: string | undefined, extra: Partial<Store
   };
 }
 
-const CD_SELF = "imported-cdcd-self-host";
-const CD_BAK = "imported-cdcd-self-hostbak-20260820";
-const OJ_HOST = "imported-openjobs-host";
-const OJ_TROJAN = "imported-openjobs-host-trojan";
+const TEAM_A_SELF = "imported-cdcd-self-host";
+const TEAM_A_BAK = "imported-cdcd-self-hostbak-20260820";
+const OJ_HOST = "imported-workshop-host";
+const OJ_TROJAN = "imported-workshop-host-trojan";
 const JIANCAI = "imported-unnamed";
-const MERGE_CD = "imported-col-merge-cd-openjobs";
-const MERGE_OJ = "imported-col-merge-openjobs";
+const MERGE_TEAM_A = "imported-col-merge-ta-workshop";
+const MERGE_OJ = "imported-col-merge-workshop";
 
 function productionRecords(): StoredRecord[] {
   // 建材市场: 410 GB of 500 GB used (82 percent) and six days left.
   const jiancaiExpire = Math.floor((Date.now() + 6 * DAY + 5 * HOUR) / 1000);
   return [
     {
-      id: CD_BAK,
+      id: TEAM_A_BAK,
       name: "cdcd-self-host.bak-20260820",
       source: "local",
       content: "vless://00000000-0000-0000-0000-000000000000@bak.example:443#bak",
@@ -143,7 +143,7 @@ function productionRecords(): StoredRecord[] {
       origin: migrated("subscription"),
     },
     {
-      id: CD_SELF,
+      id: TEAM_A_SELF,
       name: "cdcd-self-host",
       source: "local",
       content: "vless://11111111-1111-1111-1111-111111111111@self.example:443#self",
@@ -152,7 +152,7 @@ function productionRecords(): StoredRecord[] {
     },
     {
       id: OJ_HOST,
-      name: "openjobs-host",
+      name: "workshop-host",
       source: "local",
       content: "trojan://password@oj.example:443#oj",
       process: steps(1),
@@ -160,7 +160,7 @@ function productionRecords(): StoredRecord[] {
     },
     {
       id: OJ_TROJAN,
-      name: "openjobs-host-trojan",
+      name: "workshop-host-trojan",
       source: "local",
       content: "trojan://password@oj-trojan.example:443#oj-trojan",
       process: [],
@@ -178,10 +178,10 @@ function productionRecords(): StoredRecord[] {
       userinfo: `upload=${Math.round(12 * GB)}; download=${Math.round(398 * GB)}; total=${500 * GB}; expire=${jiancaiExpire}`,
     },
     {
-      id: MERGE_CD,
+      id: MERGE_TEAM_A,
       kind: "collection",
-      name: "merge-cd-openjobs",
-      members: [CD_SELF, OJ_HOST],
+      name: "merge-ta-workshop",
+      members: [TEAM_A_SELF, OJ_HOST],
       failure_mode: "strict",
       process: [],
       origin: migrated("collection"),
@@ -189,36 +189,36 @@ function productionRecords(): StoredRecord[] {
     {
       id: MERGE_OJ,
       kind: "collection",
-      name: "merge-openjobs",
+      name: "merge-workshop",
       members: [OJ_HOST],
       failure_mode: "strict",
       process: [],
       origin: migrated("collection"),
     },
     // Invented: which record each file renders. The names are production's.
-    file("for-cdcd-egern", MERGE_CD),
-    file("for-cdcd-loon", MERGE_CD),
-    file("for-cdcd-self-use", CD_SELF),
-    file("for-cdcd-shadowrocket", MERGE_CD),
-    file("for-cdcd-stash", MERGE_CD),
+    file("for-cdcd-egern", MERGE_TEAM_A),
+    file("for-cdcd-loon", MERGE_TEAM_A),
+    file("for-cdcd-self-use", TEAM_A_SELF),
+    file("for-cdcd-shadowrocket", MERGE_TEAM_A),
+    file("for-cdcd-stash", MERGE_TEAM_A),
     file("for-clash-novpn", undefined),
     file("for-loon-novpn", undefined),
-    file("for-openjobs-egern", MERGE_OJ),
-    file("for-openjobs-fangfang", JIANCAI),
-    file("for-openjobs-inner", MERGE_OJ),
-    file("for-openjobs-loon", MERGE_OJ),
-    file("for-openjobs-metix-direct-only", undefined),
-    file("for-openjobs-shadowrocket", MERGE_OJ),
-    file("for-openjobs-shenzhen", OJ_TROJAN),
-    file("for-openjobs-shenzhen-loon", OJ_TROJAN),
-    file("for-openjobs-stash", MERGE_OJ),
+    file("for-workshop-egern", MERGE_OJ),
+    file("for-workshop-reviewer", JIANCAI),
+    file("for-workshop-inner", MERGE_OJ),
+    file("for-workshop-loon", MERGE_OJ),
+    file("for-workshop-team-b-direct-only", undefined),
+    file("for-workshop-shadowrocket", MERGE_OJ),
+    file("for-workshop-shenzhen", OJ_TROJAN),
+    file("for-workshop-shenzhen-loon", OJ_TROJAN),
+    file("for-workshop-stash", MERGE_OJ),
   ];
 }
 
 const PRODUCTION_COUNTS: Record<string, [number, number]> = {
-  [CD_BAK]: [28, 28],
-  [CD_SELF]: [23, 23],
-  [MERGE_CD]: [101, 101],
+  [TEAM_A_BAK]: [28, 28],
+  [TEAM_A_SELF]: [23, 23],
+  [MERGE_TEAM_A]: [101, 101],
   [MERGE_OJ]: [78, 78],
   [OJ_HOST]: [86, 78],
   [OJ_TROJAN]: [26, 26],
@@ -252,7 +252,7 @@ function failingFixture(): Fixture {
   trojan.last_error = `subscription "${OJ_TROJAN}" provider returned status 503 from https://sub.example-provider.com/api/v1/client/subscribe?token=9f8e7d6c5b4a3210`;
   trojan.userinfo = `upload=${Math.round(4 * GB)}; download=${Math.round(106 * GB)}; total=${100 * GB}; expire=${Math.floor((Date.now() - 2 * DAY) / 1000)}`;
   // A combination still naming the backup that was deleted.
-  records.find((record) => record.id === MERGE_OJ)!.members = [OJ_HOST, "imported-openjobs-host-old"];
+  records.find((record) => record.id === MERGE_OJ)!.members = [OJ_HOST, "imported-workshop-host-old"];
   // A file pointing at a record that is gone.
   records.find((record) => record.id === "imported-file-for-loon-novpn")!.node_source = "imported-col-merge-retired";
   records.find((record) => record.id === "imported-file-for-loon-novpn")!.file_type = "config";
@@ -261,7 +261,7 @@ function failingFixture(): Fixture {
     id: "imported-col-merge-spare",
     kind: "collection",
     name: "merge-spare",
-    members: [CD_BAK],
+    members: [TEAM_A_BAK],
     failure_mode: "skip-failed",
     process: [],
     origin: migrated("collection"),
@@ -269,7 +269,7 @@ function failingFixture(): Fixture {
   const shares = productionShares();
   shares.push(
     {
-      subscription_id: "imported-file-for-openjobs-loon",
+      subscription_id: "imported-file-for-workshop-loon",
       share_id: "sh-oj-loon",
       slug: "oj-loon",
       enabled: true,
@@ -279,7 +279,7 @@ function failingFixture(): Fixture {
       url: "https://lattice.example/sub/oj-loon/expiredtokenexpiredtokenexpiredtok",
     },
     {
-      subscription_id: "imported-file-for-openjobs-stash",
+      subscription_id: "imported-file-for-workshop-stash",
       share_id: "sh-oj-stash",
       slug: "oj-stash",
       enabled: true,
@@ -369,7 +369,7 @@ function largeFixture(): Fixture {
 
 /**
  * Every state the Records table draws, on top of the failing store: the
- * expired provider is already there (openjobs-host-trojan, two days past).
+ * expired provider is already there (workshop-host-trojan, two days past).
  * Added: a provider whose chain keeps everything except a few words with a
  * negative lookahead, the idiom the native engine cannot run and offers to
  * rewrite; a second flagged record whose pattern has no rewrite (a

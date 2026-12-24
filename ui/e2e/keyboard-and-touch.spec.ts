@@ -81,7 +81,7 @@ test.describe("focus at 1440", () => {
     await expect(filter).toBeFocused();
 
     await page.keyboard.press("ControlOrMeta+k");
-    await page.keyboard.type("openjobs-host-trojan");
+    await page.keyboard.type("workshop-host-trojan");
     await page.keyboard.press("Enter");
     await page.keyboard.press("Enter");
     await expect(page.locator("#editor-title")).toBeFocused();
@@ -135,7 +135,7 @@ test.describe("focus at 1440", () => {
 
   test("after the panel closes, the selected chip opens it again; Escape on the map puts the path out", async ({ page }) => {
     await open(page, "", ".lineage-chip");
-    const chip = page.locator('button.lineage-chip[data-map-key="imported-col-merge-openjobs"]');
+    const chip = page.locator('button.lineage-chip[data-map-key="imported-col-merge-workshop"]');
     await chip.click();
     await expect(page.locator(".pc-side-panel")).toHaveCount(1);
     await page.keyboard.press("Escape");
@@ -179,7 +179,7 @@ test.describe("focus at 1440", () => {
     await open(page, "?fixture=failing", ".attention-item");
     const line = page.locator('.attention-item[data-attention^="fetch:"]');
     await expect(line.locator("button")).toHaveCount(1);
-    await expect(line.getByRole("button", { name: m.attention.open })).toHaveAttribute("title", m.attentionList.showInPanel("openjobs-host-trojan"));
+    await expect(line.getByRole("button", { name: m.attention.open })).toHaveAttribute("title", m.attentionList.showInPanel("workshop-host-trojan"));
   });
 });
 
@@ -209,7 +209,7 @@ test.describe("touch at 375", () => {
   });
 
   test("the side panel's close, actions and links, and the confirm dialog's controls, are 44px", async ({ page }) => {
-    await open(page, "?view=combinations&open=imported-col-merge-cd-openjobs", ".pc-side-panel");
+    await open(page, "?view=combinations&open=imported-col-merge-ta-workshop", ".pc-side-panel");
     for (const [name, side] of await shortSides(page, ".pc-side-panel button")) expect(side, name).toBeGreaterThanOrEqual(44);
     await open(page, "?view=files", ".layer-row");
     await page.getByRole("button", { name: m.records.actionsFor("for-cdcd-loon"), exact: true }).tap();
@@ -255,7 +255,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
     }
 
     test("the side panel, the palette, the output sheet and the confirm dialog start at the frame's top edge", async ({ page }) => {
-      await open(page, "?view=combinations&open=imported-col-merge-cd-openjobs", ".pc-side-panel");
+      await open(page, "?view=combinations&open=imported-col-merge-ta-workshop", ".pc-side-panel");
       await covers(page, ".pc-overlay");
 
       await open(page, "?view=files", ".layer-row");

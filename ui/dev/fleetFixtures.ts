@@ -67,15 +67,15 @@ const NODES: NodeSpec[] = [
   { name: "jp-tyo-iij-01", country: "JP", region: "Tokyo", city: "Tokyo", asn: 2497, as_org: "Internet Initiative Japan Inc.", provider: "ipinfo", vendor: "IIJ", tags: ["asia", "premium"], groups: ["grp_asia", "grp_premium"], lines: ["vless-reality", "hy2", "tuic", "ss-2022"], renewDays: 25, ddns: true },
   { name: "jp-tyo-iij-02", country: "JP", region: "Tokyo", city: "Tokyo", asn: 2497, as_org: "Internet Initiative Japan Inc.", provider: "ipinfo", vendor: "IIJ", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "trojan-ws"], renewDays: 60 },
   { name: "jp-tyo-iij-03", country: "JP", region: "Tokyo", city: "Tokyo", asn: 2497, as_org: "Internet Initiative Japan Inc.", provider: "ipinfo", vendor: "IIJ", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "anytls"], renewDays: 8, down: [0] },
-  { name: "jp-osa-sakura-01", country: "JP", region: "Osaka", city: "Osaka", asn: 9370, as_org: "SAKURA Internet Inc.", provider: "ipinfo", vendor: "Sakura", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "tuic"], renewDays: 180 },
+  { name: "jp-osa-dc05-01", country: "JP", region: "Osaka", city: "Osaka", asn: 9370, as_org: "SAKURA Internet Inc.", provider: "ipinfo", vendor: "Sakura", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "tuic"], renewDays: 180 },
   { name: "tokyo-iij-premium-residential-exit-node-with-a-very-long-name-04", country: "JP", region: "Tokyo", city: "Shinjuku", asn: 2497, as_org: "Internet Initiative Japan Inc.", provider: "ipinfo", vendor: "IIJ", tags: ["asia", "residential"], groups: ["grp_premium"], lines: ["vless-reality-vision-xtls-rprx", "hy2"], renewDays: 33 },
-  { name: "sg-equinix-01", country: "SG", region: "Singapore", city: "Singapore", asn: 16509, as_org: "Amazon.com, Inc.", provider: "ipinfo", vendor: "AWS", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "trojan-ws", "tuic"], renewDays: 14 },
-  { name: "sg-equinix-02", country: "SG", region: "Singapore", city: "Singapore", asn: 16509, as_org: "Amazon.com, Inc.", provider: "ipinfo", vendor: "AWS", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "anytls", "ss-2022"], renewDays: 50 },
-  { name: "tw-hinet-01", country: "TW", region: "Taipei", city: "Taipei", asn: 3462, as_org: "Chunghwa Telecom Co., Ltd.", provider: "ipinfo", vendor: "HiNet", tags: ["asia", "residential"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "trojan-ws"], renewDays: 75 },
+  { name: "sg-dc03-01", country: "SG", region: "Singapore", city: "Singapore", asn: 16509, as_org: "Amazon.com, Inc.", provider: "ipinfo", vendor: "AWS", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "trojan-ws", "tuic"], renewDays: 14 },
+  { name: "sg-dc03-02", country: "SG", region: "Singapore", city: "Singapore", asn: 16509, as_org: "Amazon.com, Inc.", provider: "ipinfo", vendor: "AWS", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "anytls", "ss-2022"], renewDays: 50 },
+  { name: "tw-cable-01", country: "TW", region: "Taipei", city: "Taipei", asn: 3462, as_org: "Chunghwa Telecom Co., Ltd.", provider: "ipinfo", vendor: "HiNet", tags: ["asia", "residential"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "trojan-ws"], renewDays: 75 },
   { name: "kr-sel-kt-01", country: "KR", region: "Seoul", city: "Seoul", asn: 4766, as_org: "Korea Telecom", provider: "ipinfo", vendor: "KT", tags: ["asia"], groups: ["grp_asia"], lines: ["vless-reality", "hy2", "tuic"], renewDays: 120 },
   { name: "us-lax-cn2-01", country: "US", region: "California", city: "Los Angeles", asn: 4134, as_org: "China Telecom (Americas)", provider: "ipinfo", vendor: "CN2", tags: ["americas", "cn2"], groups: ["grp_americas"], lines: ["vless-reality", "hy2", "trojan-ws", "ss-2022"], renewDays: 9 },
   { name: "us-lax-cn2-02", country: "US", region: "California", city: "Los Angeles", asn: 4134, as_org: "China Telecom (Americas)", provider: "ipinfo", vendor: "CN2", tags: ["americas", "cn2"], groups: ["grp_americas"], lines: ["vless-reality", "hy2", "tuic"], renewDays: 270, down: [2] },
-  { name: "us-sjc-equinix-01", country: "US", region: "California", city: "San Jose", asn: 13335, as_org: "Cloudflare, Inc.", provider: "ipinfo", vendor: "Equinix", tags: ["americas"], groups: ["grp_americas"], lines: ["vless-reality", "anytls", "socks"], renewDays: 31 },
+  { name: "us-sjc-dc03-01", country: "US", region: "California", city: "San Jose", asn: 13335, as_org: "Cloudflare, Inc.", provider: "ipinfo", vendor: "Equinix", tags: ["americas"], groups: ["grp_americas"], lines: ["vless-reality", "anytls", "socks"], renewDays: 31 },
   { name: "us-nyc-01", country: "US", region: "New York", city: "New York", asn: 20473, as_org: "The Constant Company, LLC", provider: "ipinfo", vendor: "Vultr", tags: ["americas"], groups: ["grp_americas"], lines: ["vless-reality", "hy2", "trojan-ws"], renewDays: 44 },
   { name: "de-fra-hetzner-01", country: "DE", region: "Hesse", city: "Frankfurt", asn: 24940, as_org: "Hetzner Online GmbH", provider: "ipinfo", vendor: "Hetzner", tags: ["europe"], groups: ["grp_europe"], lines: ["vless-reality", "hy2", "tuic", "ss-2022"], renewDays: 18 },
   { name: "de-fra-hetzner-02", country: "DE", region: "Hesse", city: "Frankfurt", asn: 24940, as_org: "Hetzner Online GmbH", provider: "ipinfo", vendor: "Hetzner", tags: ["europe"], groups: ["grp_europe"], lines: ["vless-reality", "hy2", "trojan-ws"], renewDays: 100 },
@@ -244,7 +244,7 @@ export function fleetRecords(now: number = Date.now()): FleetRecord[] {
       kind: "collection",
       name: "asia-combination",
       display_name: "Asia combination with a provider",
-      members: ["asia-fleet", "openjobs-host"],
+      members: ["asia-fleet", "workshop-host"],
       failure_mode: "strict",
       process: [],
       fleet: { ddns_dial: true },
@@ -263,7 +263,7 @@ export function fleetRecords(now: number = Date.now()): FleetRecord[] {
 }
 
 /**
- * The production set with the fleet records first. openjobs-host is a remote
+ * The production set with the fleet records first. workshop-host is a remote
  * provider record in the canned set; it is added here when production lacks
  * it, so the combination has a provider member.
  */
@@ -271,10 +271,10 @@ export function fleetFixture(base: Fixture): Fixture {
   const fleet = fleetRecords();
   const ids = new Set(fleet.map((rec) => rec.id));
   const records = [...fleet, ...base.records.filter((rec) => !ids.has(rec.id))];
-  if (!records.some((rec) => rec.id === "openjobs-host")) {
+  if (!records.some((rec) => rec.id === "workshop-host")) {
     records.push({
-      id: "openjobs-host",
-      name: "openjobs-host",
+      id: "workshop-host",
+      name: "workshop-host",
       tags: ["paid"],
       source: "remote",
       url: "https://sub.example-provider.com/api/v1/client/subscribe?token=9f8e7d6c5b4a32100123456789abcdef",

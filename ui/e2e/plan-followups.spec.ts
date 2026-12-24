@@ -190,7 +190,7 @@ for (const viewport of VIEWPORTS) {
         await shot(page, "provider-delete-plan", meta());
 
         await openPlans(page, { theme });
-        await runAction(page, "openjobs-host", "delete");
+        await runAction(page, "workshop-host", "delete");
         await expect(flow(page).getByTestId("delete-intro")).toHaveText(m.plans.stagedSave.deleteIntroGathered(COMBINATION, 1));
         await expect(flow(page).getByTestId("delete-blocked")).toBeVisible();
         await expect(flow(page).getByTestId("delete-remove-member")).toHaveText(m.migration.removeFrom(COMBINATION));

@@ -14,7 +14,7 @@ function kinds(tokens: Token[], kind: string): string[] {
 
 describe("document tokens", () => {
   const uri =
-    "vless://0cd403ef-ce9b@beijing.aliyun.roobli.org:34099?security=reality&sni=www.bilibili.com#hs-sh-direct";
+    "vless://0cd403ef-ce9b@beijing.apps.example.org:34099?security=reality&sni=www.bilibili.com#hs-sh-direct";
 
   it("reassembles every line exactly, whatever the language", () => {
     const lines = [
@@ -39,7 +39,7 @@ describe("document tokens", () => {
   it("colours the node name and endpoint in a proxy URI, not the credential", () => {
     const tokens = tokenizeLine(uri, "plain");
     expect(kinds(tokens, "name")).toEqual(["hs-sh-direct"]);
-    expect(kinds(tokens, "host")).toEqual(["beijing.aliyun.roobli.org:34099"]);
+    expect(kinds(tokens, "host")).toEqual(["beijing.apps.example.org:34099"]);
     expect(kinds(tokens, "scheme")).toEqual(["vless"]);
     // The userinfo is the secret. It stays in the baseline colour so the eye is
     // not led to it in a document an operator may be screen-sharing.

@@ -26,7 +26,7 @@
  *
  * In every state, under `?fixture=plans` (lane 6c):
  *   provider members (S2-SR-1): a save of a record that is not fleet-bound
- *     but a fleet-bound combination gathers (openjobs-host, paid-extra)
+ *     but a fleet-bound combination gathers (workshop-host, paid-extra)
  *     answers staged=true and waits in the staged store; its plain delete
  *     answers fleet_delete_requires_plan naming the combinations; and a
  *     delete plan's closure holds the combinations that read it. A

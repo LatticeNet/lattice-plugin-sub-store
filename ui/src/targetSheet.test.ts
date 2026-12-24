@@ -226,9 +226,9 @@ function mountSheet(options: {
     sendState: () => {},
   };
   const record: SubscriptionListItem = {
-    id: "openjobs-host",
+    id: "workshop-host",
     kind: KIND_SUB,
-    name: "openjobs-host",
+    name: "workshop-host",
     has_url: true,
     has_inline_content: false,
     step_count: 1,
@@ -253,7 +253,7 @@ describe("TargetSheet client output behavior", () => {
     await settle();
     expect(renderCalls).toHaveLength(1);
     expect(renderCalls[0]!.payload).toMatchObject({
-      subscription_id: "openjobs-host",
+      subscription_id: "workshop-host",
       target: "URI",
     });
     expect(textOf(root)).toContain("Generating Universal (URI) output");
@@ -291,7 +291,7 @@ describe("TargetSheet client output behavior", () => {
     expect(renderCalls).toHaveLength(0);
     expect(previewCalls).toHaveLength(1);
     expect(previewCalls[0]!.payload).toMatchObject({
-      subscription_id: "openjobs-host",
+      subscription_id: "workshop-host",
       target: "URI",
     });
     previewCalls[0]!.result.resolve({

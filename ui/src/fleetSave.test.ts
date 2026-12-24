@@ -68,7 +68,7 @@ const COMBINATION: SubscriptionRecord = {
   id: "asia-combination",
   kind: KIND_COLLECTION,
   name: "asia-combination",
-  members: ["asia-fleet", "openjobs-host"],
+  members: ["asia-fleet", "workshop-host"],
   failure_mode: "strict",
   fleet: { ddns_dial: true },
   revision: "rev-asia-combination-1",

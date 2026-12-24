@@ -356,7 +356,7 @@ test.describe("1440 sources, chain and rules", () => {
     await expect(script.locator("select option[value=link]")).toHaveCount(0);
     await expect(script.getByTestId("script-link-proof")).toHaveText(m.fleetEditor.scriptLink);
 
-    await openRecord(page, "openjobs-host");
+    await openRecord(page, "workshop-host");
     await page.getByRole("tab", { name: new RegExp(`^${m.editor.tabs.operations}`) }).click();
     await expect(page.locator(".add-grid").getByRole("button", { name: new RegExp(m.operators["Structured Filter"].label) })).toHaveCount(0);
   });
