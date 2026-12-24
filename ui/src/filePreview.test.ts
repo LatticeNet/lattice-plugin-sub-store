@@ -20,7 +20,7 @@ describe("filePreviewSupport", () => {
   });
 
   it("refuses a file whose proxies come from another record", () => {
-    const support = filePreviewSupport(file({ node_source: "merge-cd-openjobs" }));
+    const support = filePreviewSupport(file({ node_source: "merge-ta-workshop" }));
     expect(support.supported).toBe(false);
     expect(support.reason).toContain("another record");
   });

@@ -63,13 +63,13 @@ func TestGeneratorScriptProducesAConfig(t *testing.T) {
 	rt, _ := newKVRuntime(t)
 	seedGeneratorStore(t, rt)
 	if err := rt.saveSubscription(subscriptionRecord{
-		ID: "cd-self", Kind: kindFile, Name: "cd-self", FileType: fileTypeScript,
+		ID: "team-a-self", Kind: kindFile, Name: "team-a-self", FileType: fileTypeScript,
 		NodeSource: "all-nodes", Content: realGeneratorScript(t),
 	}); err != nil {
 		t.Fatalf("save file: %v", err)
 	}
 
-	out, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "cd-self", Format: "", UAClass: ""})
+	out, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "team-a-self", Format: "", UAClass: ""})
 	if err != nil {
 		t.Fatalf("render script file: %v", err)
 	}
@@ -107,14 +107,14 @@ func TestGeneratorScriptSeesOnlyDeclaredQueryParameters(t *testing.T) {
 	rt, _ := newKVRuntime(t)
 	seedGeneratorStore(t, rt)
 	if err := rt.saveSubscription(subscriptionRecord{
-		ID: "cd-self", Kind: kindFile, Name: "cd-self", FileType: fileTypeScript,
+		ID: "team-a-self", Kind: kindFile, Name: "team-a-self", FileType: fileTypeScript,
 		NodeSource: "all-nodes", Content: realGeneratorScript(t),
 		QueryParams: []string{"enhanced-mode"},
 	}); err != nil {
 		t.Fatalf("save file: %v", err)
 	}
 
-	fakeIP, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "cd-self", Format: "", UAClass: ""})
+	fakeIP, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "team-a-self", Format: "", UAClass: ""})
 	if err != nil {
 		t.Fatalf("render default: %v", err)
 	}
@@ -122,7 +122,7 @@ func TestGeneratorScriptSeesOnlyDeclaredQueryParameters(t *testing.T) {
 		t.Fatalf("the default enhanced-mode is not fake-ip:\n%s", head(fakeIP.Content, 800))
 	}
 
-	redir, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "cd-self", Format: "", UAClass: "", Query: map[string]string{"enhanced-mode": "redir-host"}})
+	redir, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "team-a-self", Format: "", UAClass: "", Query: map[string]string{"enhanced-mode": "redir-host"}})
 	if err != nil {
 		t.Fatalf("render with query: %v", err)
 	}
@@ -132,7 +132,7 @@ func TestGeneratorScriptSeesOnlyDeclaredQueryParameters(t *testing.T) {
 
 	// An undeclared parameter is dropped before the script can read it, so the
 	// output is the default one.
-	blocked, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "cd-self", Format: "", UAClass: "", Query: map[string]string{"enhanced-mode-x": "redir-host"}})
+	blocked, err := rt.renderSubscription(subscriptionRenderRequest{SubscriptionID: "team-a-self", Format: "", UAClass: "", Query: map[string]string{"enhanced-mode-x": "redir-host"}})
 	if err != nil {
 		t.Fatalf("render with undeclared query: %v", err)
 	}

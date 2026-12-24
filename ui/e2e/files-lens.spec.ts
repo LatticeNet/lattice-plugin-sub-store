@@ -314,19 +314,19 @@ test.describe("1440", () => {
 
   test("selecting a chip lights its path, dims the rest and opens the peek", async ({ page }) => {
     await open(page, "", ".lineage-chip");
-    await page.locator('[data-map-key="imported-openjobs-host"]').click();
-    await expect(page.locator('[data-map-key="imported-openjobs-host"]')).toHaveAttribute("data-state", "selected");
-    await expect(page.locator('[data-map-key="imported-col-merge-openjobs"]')).toHaveAttribute("data-state", "on");
+    await page.locator('[data-map-key="imported-workshop-host"]').click();
+    await expect(page.locator('[data-map-key="imported-workshop-host"]')).toHaveAttribute("data-state", "selected");
+    await expect(page.locator('[data-map-key="imported-col-merge-workshop"]')).toHaveAttribute("data-state", "on");
     await expect(page.locator('[data-map-key="imported-cdcd-self-hostbak-20260820"]')).toHaveAttribute("data-state", "off");
     expect(await page.locator('.lineage-edge[data-on="true"]').count()).toBeGreaterThan(1);
-    await expect(page.locator(".pc-side-panel h2")).toHaveText("openjobs-host");
-    await expect(page).toHaveURL(/[?&]open=imported-openjobs-host(&|#|$)/);
+    await expect(page.locator(".pc-side-panel h2")).toHaveText("workshop-host");
+    await expect(page).toHaveURL(/[?&]open=imported-workshop-host(&|#|$)/);
   });
 
   for (const theme of ["light", "dark"]) {
     test(`off the selected path a chip's label keeps its ink and only the dot dims (${theme})`, async ({ page }) => {
       await open(page, `?theme=${theme}`, ".lineage-chip");
-      await page.locator('[data-map-key="imported-openjobs-host"]').click();
+      await page.locator('[data-map-key="imported-workshop-host"]').click();
       const off = '[data-map-key="imported-cdcd-self-hostbak-20260820"]';
       await expect(page.locator(off)).toHaveAttribute("data-state", "off");
       await expect(page.locator(off)).toHaveCSS("opacity", "1");
@@ -373,14 +373,14 @@ test.describe("1440", () => {
 
   test("a combination's peek links on to its members and the page", async ({ page }) => {
     await open(page, "?view=combinations", ".layer-row");
-    await page.locator(".layer-row", { hasText: "merge-openjobs" }).locator("td").nth(3).click();
+    await page.locator(".layer-row", { hasText: "merge-workshop" }).locator("td").nth(3).click();
     const panel = page.locator(".pc-side-panel");
-    await panel.getByRole("button", { name: "openjobs-host" }).first().click();
-    await expect(panel.locator("h2")).toHaveText("openjobs-host");
+    await panel.getByRole("button", { name: "workshop-host" }).first().click();
+    await expect(panel.locator("h2")).toHaveText("workshop-host");
     await panel.getByRole("button", { name: m.record.openPage }).click();
-    await expect(page.locator("#record-title")).toHaveText("openjobs-host");
+    await expect(page.locator("#record-title")).toHaveText("workshop-host");
     await expect(page.getByRole("tablist")).toHaveCount(1);
-    await expect(page).toHaveURL(/[?&]record=imported-openjobs-host(&|#|$)/);
+    await expect(page).toHaveURL(/[?&]record=imported-workshop-host(&|#|$)/);
   });
 
   test("the record page masks a provider link and reveals it for a minute", async ({ page }) => {
@@ -417,11 +417,11 @@ test.describe("1440", () => {
     await expect(page).toHaveURL(/[?&]published=no(&|#|$)/);
     // On this view each row keeps a Publish… named after its file, which asks
     // the console for its share form on that file.
-    await page.getByRole("button", { name: m.records.publishRecord("for-openjobs-loon"), exact: true }).click();
+    await page.getByRole("button", { name: m.records.publishRecord("for-workshop-loon"), exact: true }).click();
     // A posted message lands on a later task, so the log is polled.
     await expect
       .poll(() => page.evaluate(() => ((window as unknown as { __navigations?: string[] }).__navigations ?? []).at(-1)))
-      .toBe("/platform/publishing?origin=share&create=1&for=imported-file-for-openjobs-loon");
+      .toBe("/platform/publishing?origin=share&create=1&for=imported-file-for-workshop-loon");
   });
 });
 
@@ -533,14 +533,14 @@ test.describe("publishing and deleting files", () => {
   test("the Published column is a state and Publish… leads each file's menu", async ({ page }) => {
     await open(page, "?view=files", ".layer-row");
     await expect(page.locator(".row-publish")).toHaveCount(0);
-    await expect(page.locator(".layer-row", { hasText: "for-openjobs-loon" }).getByText(m.publish.none)).toBeVisible();
-    await page.locator('[data-row-menu="imported-file-for-openjobs-loon"] button').first().click();
+    await expect(page.locator(".layer-row", { hasText: "for-workshop-loon" }).getByText(m.publish.none)).toBeVisible();
+    await page.locator('[data-row-menu="imported-file-for-workshop-loon"] button').first().click();
     const items = page.locator(".rec-menu [role=menuitem]");
     await expect(items.first()).toHaveText(m.actions.share);
     await items.first().click();
     await expect
       .poll(() => page.evaluate(() => ((window as unknown as { __navigations?: string[] }).__navigations ?? []).at(-1)))
-      .toBe("/platform/publishing?origin=share&create=1&for=imported-file-for-openjobs-loon");
+      .toBe("/platform/publishing?origin=share&create=1&for=imported-file-for-workshop-loon");
   });
 
   test("the bulk bar hands one file to the share form and says why not more", async ({ page }) => {
@@ -583,21 +583,21 @@ test.describe("page state in the console address", () => {
     await expect(page.locator(".layer-row")).toHaveCount(15);
     await page.getByRole("searchbox", { name: m.records.filterLabel }).fill("loon");
     await expect(page.getByTestId("record-row")).toHaveCount(3);
-    await page.getByTestId("record-row").filter({ hasText: "for-openjobs-loon" }).getByTestId("record-name").click();
-    await expect(page.locator(".pc-side-panel h2")).toHaveText("for-openjobs-loon");
-    await expect(page).toHaveURL(/[?&]open=imported-file-for-openjobs-loon(&|#|$)/);
+    await page.getByTestId("record-row").filter({ hasText: "for-workshop-loon" }).getByTestId("record-name").click();
+    await expect(page.locator(".pc-side-panel h2")).toHaveText("for-workshop-loon");
+    await expect(page).toHaveURL(/[?&]open=imported-file-for-workshop-loon(&|#|$)/);
     const url = new URL(page.url());
     expect(Object.fromEntries(url.searchParams)).toEqual({
       fixture: "production",
       view: "records",
       kind: "file",
-      open: "imported-file-for-openjobs-loon",
+      open: "imported-file-for-workshop-loon",
       q: "loon",
       published: "no",
     });
 
     await page.reload();
-    await expect(page.locator(".pc-side-panel h2")).toHaveText("for-openjobs-loon");
+    await expect(page.locator(".pc-side-panel h2")).toHaveText("for-workshop-loon");
     await expect(page.locator("#pc-tab-records")).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("radio", { name: startsWith(m.records.kindPlural.file) })).toBeChecked();
     await expect(page.getByRole("searchbox", { name: m.records.filterLabel })).toHaveValue("loon");
@@ -687,10 +687,10 @@ test.describe("page state in the console address", () => {
 
   test("a reload lands on the same record page, and back still goes where it came from", async ({ page }) => {
     await open(page, "?view=combinations", ".layer-row");
-    await page.locator(".layer-row", { hasText: "merge-openjobs" }).locator("td").nth(3).click();
+    await page.locator(".layer-row", { hasText: "merge-workshop" }).locator("td").nth(3).click();
     await page.locator(".pc-side-panel").getByRole("button", { name: m.record.openPage }).click();
-    await expect(page.locator("#record-title")).toHaveText("merge-openjobs");
-    await expect(page).toHaveURL(/[?&]record=imported-col-merge-openjobs(&|#|$)/);
+    await expect(page.locator("#record-title")).toHaveText("merge-workshop");
+    await expect(page).toHaveURL(/[?&]record=imported-col-merge-workshop(&|#|$)/);
     // The old Combinations address landed on Records filtered to combinations,
     // and the record page keeps that filter for the way back.
     await expect(page).toHaveURL(/[?&]view=records(&|#|$)/);
@@ -698,7 +698,7 @@ test.describe("page state in the console address", () => {
     await expect(page).not.toHaveURL(/[?&]open=/);
 
     await page.reload();
-    await expect(page.locator("#record-title")).toHaveText("merge-openjobs");
+    await expect(page.locator("#record-title")).toHaveText("merge-workshop");
     await page.locator(".record-crumbs button").click();
     await expect(page.getByTestId("record-row").first()).toBeVisible();
     await expect(page).toHaveURL(/\?view=records&kind=combination(#|$)/);
@@ -731,9 +731,9 @@ test.describe("reduced motion", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, "", ".lineage-chip");
     expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
-    await page.locator('[data-map-key="imported-openjobs-host"]').click();
+    await page.locator('[data-map-key="imported-workshop-host"]').click();
     await page.goto("/dev.html?view=sources");
-    await page.locator('[data-row-menu="imported-openjobs-host"] button').click();
+    await page.locator('[data-row-menu="imported-workshop-host"] button').click();
     await page.locator(".rec-menu button", { hasText: m.page.clientOutput }).click();
     await page.locator(".sheet").waitFor();
     const timed = await page.evaluate(() =>

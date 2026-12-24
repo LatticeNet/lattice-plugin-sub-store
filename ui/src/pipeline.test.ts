@@ -114,7 +114,7 @@ describe("prefix grouping", () => {
   it("folds production's sixteen files into two people and two loners", () => {
     const entries = groupByPrefix(names, (name) => name);
     const shape = entries.map((entry) => (entry.kind === "group" ? `${entry.label} ${entry.members.length}` : entry.member));
-    expect(shape).toEqual(["for-cdcd-* 5", "for-clash-novpn", "for-loon-novpn", "for-openjobs-* 9"]);
+    expect(shape).toEqual(["for-cdcd-* 5", "for-clash-novpn", "for-loon-novpn", "for-workshop-* 9"]);
   });
 
   it("joins the longest prefix at least three names share", () => {
@@ -150,7 +150,7 @@ describe("prefix grouping", () => {
 describe("the client a file is for", () => {
   it("reads the client from the name, bounded by separators", () => {
     expect(clientOfFile("for-cdcd-loon")?.label).toBe("Loon");
-    expect(clientOfFile("for-openjobs-shenzhen-loon")?.label).toBe("Loon");
+    expect(clientOfFile("for-workshop-shenzhen-loon")?.label).toBe("Loon");
     expect(clientOfFile("for-cdcd-shadowrocket")?.label).toBe("Shadowrocket");
     expect(clientOfFile("for-clash-novpn")?.label).toBe("Clash");
     expect(clientOfFile("for-alice-sing-box")?.label).toBe("sing-box");
@@ -160,7 +160,7 @@ describe("the client a file is for", () => {
 
   it("names no client it cannot see", () => {
     expect(clientOfFile("for-cdcd-self-use")).toBeNull();
-    expect(clientOfFile("for-openjobs-fangfang")).toBeNull();
+    expect(clientOfFile("for-workshop-reviewer")).toBeNull();
     expect(clientOfFile("stashed-rules")).toBeNull();
     expect(clientOfFile("gloon")).toBeNull();
   });
@@ -172,8 +172,8 @@ describe("the lineage graph", () => {
 
   it("follows a source to the share that serves it, with the records between", () => {
     const share = lineage.shareNodes.get(shares[0]!.share_id)!;
-    expect(reachingShares(lineage, "imported-openjobs-host")).toEqual([
-      { share, via: ["imported-col-merge-cd-openjobs", "imported-file-for-cdcd-loon"] },
+    expect(reachingShares(lineage, "imported-workshop-host")).toEqual([
+      { share, via: ["imported-col-merge-ta-workshop", "imported-file-for-cdcd-loon"] },
     ]);
     expect(reachingShares(lineage, "imported-file-for-cdcd-loon")).toEqual([{ share, via: [] }]);
     // The backup copy feeds nothing, so no client can reach it.
@@ -192,32 +192,32 @@ describe("the lineage graph", () => {
 
   it("draws an edge for every member, node source and share", () => {
     const into = (id: string) => [...(lineage.upstream.get(id) ?? [])].sort();
-    expect(into("imported-col-merge-cd-openjobs")).toEqual(["imported-cdcd-self-host", "imported-openjobs-host"]);
-    expect(into("imported-col-merge-openjobs")).toEqual(["imported-openjobs-host"]);
-    expect(into("imported-file-for-cdcd-loon")).toEqual(["imported-col-merge-cd-openjobs"]);
+    expect(into("imported-col-merge-ta-workshop")).toEqual(["imported-cdcd-self-host", "imported-workshop-host"]);
+    expect(into("imported-col-merge-workshop")).toEqual(["imported-workshop-host"]);
+    expect(into("imported-file-for-cdcd-loon")).toEqual(["imported-col-merge-ta-workshop"]);
     expect(into(lineage.shareNodes.get(shares[0]!.share_id)!)).toEqual(["imported-file-for-cdcd-loon"]);
     // Two member edges, two plus one, twelve node sources and the share.
     expect(lineage.edges).toHaveLength(3 + 13 + 1);
   });
 
   it("keeps a share and a record called share:<its id> apart", () => {
-    const share = { ...shares[0]!, share_id: "sh-1", subscription_id: "imported-openjobs-host" };
-    const clash = item({ id: "share:sh-1", kind: "collection", members: ["imported-openjobs-host"] });
+    const share = { ...shares[0]!, share_id: "sh-1", subscription_id: "imported-workshop-host" };
+    const clash = item({ id: "share:sh-1", kind: "collection", members: ["imported-workshop-host"] });
     const clashing = buildLineage([...items, clash], [share]);
     const node = clashing.shareNodes.get("sh-1")!;
     expect(node).not.toBe("share:sh-1");
     expect(clashing.nodes.get("share:sh-1")?.stage).toBe("combination");
     expect(clashing.nodes.get(node)?.stage).toBe("share");
-    expect(clashing.upstream.get("share:sh-1")).toEqual(["imported-openjobs-host"]);
-    expect(clashing.upstream.get(node)).toEqual(["imported-openjobs-host"]);
+    expect(clashing.upstream.get("share:sh-1")).toEqual(["imported-workshop-host"]);
+    expect(clashing.upstream.get(node)).toEqual(["imported-workshop-host"]);
     expect(clashing.columns.combination).toContain("share:sh-1");
     expect(clashing.columns.share).toEqual([node]);
     expect(shareNodeId(share, new Set(["share:sh-1", "share:share:sh-1"]))).toBe("share:share:share:sh-1");
   });
 
   it("orders sources by the combination they feed", () => {
-    expect(lineage.columns.combination).toEqual(["imported-col-merge-cd-openjobs", "imported-col-merge-openjobs"]);
-    expect(lineage.columns.source.slice(0, 2)).toEqual(["imported-cdcd-self-host", "imported-openjobs-host"]);
+    expect(lineage.columns.combination).toEqual(["imported-col-merge-ta-workshop", "imported-col-merge-workshop"]);
+    expect(lineage.columns.source.slice(0, 2)).toEqual(["imported-cdcd-self-host", "imported-workshop-host"]);
   });
 
   it("resolves member tags to the sources that carry them", () => {
@@ -237,20 +237,20 @@ describe("the lineage graph", () => {
   it("reports references nothing answers instead of drawing them", () => {
     const failing = rows(failingFixture());
     const broken = buildLineage(failing.items, failing.shares).broken;
-    expect(broken).toContainEqual({ owner: "imported-col-merge-openjobs", ref: "imported-openjobs-host-old", via: "member", reason: "no longer exists" });
+    expect(broken).toContainEqual({ owner: "imported-col-merge-workshop", ref: "imported-workshop-host-old", via: "member", reason: "no longer exists" });
     expect(broken).toContainEqual({ owner: "imported-file-for-loon-novpn", ref: "imported-col-merge-retired", via: "node-source", reason: "no longer exists" });
     const wrongKind = buildLineage([item({ id: "f", kind: "file" }), item({ id: "combo", kind: "collection", members: ["f"] })], []).broken;
     expect(wrongKind[0]?.reason).toBe("is a file, not a subscription");
   });
 
   it("highlights the whole path through a record and leaves its siblings out", () => {
-    const path = pathOf(lineage, "imported-col-merge-cd-openjobs");
+    const path = pathOf(lineage, "imported-col-merge-ta-workshop");
     expect(path.has("imported-cdcd-self-host")).toBe(true);
-    expect(path.has("imported-openjobs-host")).toBe(true);
+    expect(path.has("imported-workshop-host")).toBe(true);
     expect(path.has("imported-file-for-cdcd-stash")).toBe(true);
     expect(path.has(lineage.shareNodes.get(shares[0]!.share_id)!)).toBe(true);
-    expect(path.has("imported-col-merge-openjobs")).toBe(false);
-    expect(path.has("imported-file-for-openjobs-loon")).toBe(false);
+    expect(path.has("imported-col-merge-workshop")).toBe(false);
+    expect(path.has("imported-file-for-workshop-loon")).toBe(false);
     // Upstream of a file walks back through its combination to the sources.
     const fromFile = pathOf(lineage, "imported-file-for-cdcd-loon");
     expect(fromFile.has("imported-cdcd-self-host")).toBe(true);
@@ -258,8 +258,8 @@ describe("the lineage graph", () => {
   });
 
   it("says what a record feeds in a sentence", () => {
-    expect(usedBySentence(lineage, "imported-openjobs-host")).toBe("feeds 2 combinations");
-    expect(usedBySentence(lineage, "imported-col-merge-cd-openjobs")).toBe("feeds 4 files");
+    expect(usedBySentence(lineage, "imported-workshop-host")).toBe("feeds 2 combinations");
+    expect(usedBySentence(lineage, "imported-col-merge-ta-workshop")).toBe("feeds 4 files");
     expect(usedBySentence(lineage, "imported-file-for-cdcd-loon")).toBe("published at /cdcd");
     expect(usedBySentence(lineage, "imported-cdcd-self-hostbak-20260820")).toBe("");
   });
@@ -282,9 +282,9 @@ describe("the attention rules", () => {
     const found = attentionItems({ items, shares, lineage: buildLineage(items, shares), now: Date.now() });
     const keys = found.map((entry) => entry.key);
     expect(keys).toEqual([
-      "fetch:imported-openjobs-host-trojan",
-      "provider:imported-openjobs-host-trojan",
-      "members:imported-col-merge-openjobs",
+      "fetch:imported-workshop-host-trojan",
+      "provider:imported-workshop-host-trojan",
+      "members:imported-col-merge-workshop",
       "source:imported-file-for-loon-novpn",
       "share:sh-oj-loon",
       "provider:imported-unnamed",
@@ -295,13 +295,13 @@ describe("the attention rules", () => {
     const fetch = found[0]!;
     expect(fetch.tone).toBe("danger");
     // The provider by its host; no token, no link, and not the record's id again.
-    expect(fetch.claim).toMatch(/^openjobs-host-trojan failed its last refresh .*: provider returned status 503 from sub\.example-provider\.com$/);
+    expect(fetch.claim).toMatch(/^workshop-host-trojan failed its last refresh .*: provider returned status 503 from sub\.example-provider\.com$/);
     expect(fetch.claim).not.toContain("token");
     expect(fetch.claim).not.toContain("https://");
-    expect(fetch.claim).not.toContain("imported-openjobs-host-trojan");
+    expect(fetch.claim).not.toContain("imported-workshop-host-trojan");
     expect(found[1]!.claim).toContain("expired 2 days ago");
     expect(found[1]!.claim).toContain("110% of its traffic used");
-    expect(found[2]!.claim).toBe("merge-openjobs names 1 member that does not resolve (imported-openjobs-host-old), and 5 files render it");
+    expect(found[2]!.claim).toBe("merge-workshop names 1 member that does not resolve (imported-workshop-host-old), and 5 files render it");
     expect(found[3]!.claim).toBe("for-loon-novpn renders imported-col-merge-retired, which no longer exists");
     expect(found.at(-1)).toMatchObject({ tone: "neutral", claim: "merge-spare is not used by any file or share" });
   });
@@ -311,7 +311,7 @@ describe("the attention rules", () => {
     const found = attentionItems({ items, shares, lineage: buildLineage(items, shares), now: Date.now() });
     const byKey = new Map(found.map((entry) => [entry.key, entry]));
     // The name the operator knows, for tooltips; never the stored id.
-    expect(byKey.get("fetch:imported-openjobs-host-trojan")!.recordName).toBe("openjobs-host-trojan");
+    expect(byKey.get("fetch:imported-workshop-host-trojan")!.recordName).toBe("workshop-host-trojan");
     expect(byKey.get("provider:imported-unnamed")!.recordName).toBe("建材市场");
     expect(byKey.get("files:unpublished")!.recordName).toBeUndefined();
     // Review lands on Shares narrowed to the share the claim names.
@@ -363,8 +363,8 @@ describe("the state of one record", () => {
   const byId = (id: string) => items.find((entry) => entry.id === id)!;
 
   it("names the worst fact first", () => {
-    expect(recordHealth(byId("imported-col-merge-openjobs"), lineage, shares, Date.now()).tone).toBe("error");
-    expect(recordHealth(byId("imported-openjobs-host-trojan"), lineage, shares, Date.now()).label).toBe("refresh failed");
+    expect(recordHealth(byId("imported-col-merge-workshop"), lineage, shares, Date.now()).tone).toBe("error");
+    expect(recordHealth(byId("imported-workshop-host-trojan"), lineage, shares, Date.now()).label).toBe("refresh failed");
     expect(recordHealth(byId("imported-unnamed"), lineage, shares, Date.now())).toMatchObject({ tone: "warning", label: "expires in 6 days" });
   });
 

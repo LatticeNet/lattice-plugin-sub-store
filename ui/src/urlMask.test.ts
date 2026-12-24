@@ -34,7 +34,7 @@ describe("masking a provider link", () => {
 
 describe("a refresh failure inside a sentence", () => {
   it("drops the engine's record id and keeps only the provider's host", () => {
-    const raw = 'subscription "imported-openjobs-host-trojan" provider returned status 503 from https://sub.example-provider.com/api/v1/client/subscribe?token=9f8e7d6c5b4a3210';
+    const raw = 'subscription "imported-workshop-host-trojan" provider returned status 503 from https://sub.example-provider.com/api/v1/client/subscribe?token=9f8e7d6c5b4a3210';
     const text = refreshFailureText(raw);
     expect(text).toBe("provider returned status 503 from sub.example-provider.com");
     expect(text).not.toContain("imported-");

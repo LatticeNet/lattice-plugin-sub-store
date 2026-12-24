@@ -79,7 +79,7 @@ test.describe("375 shares", () => {
   test("the table scrolls inside itself and Copy link stays reachable", async ({ page }) => {
     await openShares(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
-    const row = page.locator(".layer-row", { hasText: "cd-ask" }).first();
+    const row = page.locator(".layer-row", { hasText: "team-a-ask" }).first();
     await expect(row.locator("td.pc-name")).toBeVisible();
     const copy = row.getByRole("button", { name: m.record.copyLink });
     await copy.scrollIntoViewIfNeeded();

@@ -81,9 +81,9 @@
 ```text
 Wide
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ Client output · openjobs-host                                      [Close]   │
+│ Client output · workshop-host                                      [Close]   │
 ├──────────────────────┬───────────────────────────────────────────────────────┤
-│ CLIENT               │ CLIENT STASH → OUTPUT YAML → RECORD openjobs-host     │
+│ CLIENT               │ CLIENT STASH → OUTPUT YAML → RECORD workshop-host     │
 │ Universal            │ [Document] [Pipeline nodes]                           │
 │ Stash  selected      │ What Stash receives                    [Copy document]│
 │ mihomo               ├───────────────────────────────────────────────────────┤
@@ -100,7 +100,7 @@ Wide
 
 Narrow
 ┌──────────────────────────────────────────┐
-│ Client output · openjobs-host     [Close] │
+│ Client output · workshop-host     [Close] │
 ├──────────────────────────────────────────┤
 │ [Universal] [Stash] [mihomo] [Egern] →   │
 │ Include unsupported [ ]                   │

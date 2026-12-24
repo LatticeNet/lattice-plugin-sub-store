@@ -18,7 +18,7 @@
  *   promoted-member    fleet, promoted by a multi-record plan that stopped at
  *   legacy-left        a legacy graph record still staged, both in
  *   mixed-combo        a combination core refuses until legacy-left migrates
- *   openjobs-host      a provider record whose share names vu_bob: the
+ *   workshop-host      a provider record whose share names vu_bob: the
  *                      identity buys nothing; Asia combination with a
  *                      provider names it, so since S2-SR-1 its edits stage
  *                      and its delete goes through a plan
@@ -273,7 +273,7 @@ export function planShares(): PlanShare[] {
     share("relay-graph", "sh-relay-alice", "relay-alice", { display_name: "Alice relay link" }),
     share("legacy-pair", "sh-pair-family", "pair-family", { display_name: "Family pair link" }),
     share("home-graph", "sh-home-bob", "home-bob"),
-    share("openjobs-host", "sh-oj-bob", "openjobs-bob", { identity_id: "vu_bob", display_name: "Bob's provider link" }),
+    share("workshop-host", "sh-oj-bob", "workshop-bob", { identity_id: "vu_bob", display_name: "Bob's provider link" }),
     share("promoted-member", "sh-tokyo-alice", "tokyo-alice", { identity_id: "vu_alice" }),
     share("legacy-left", "sh-osaka", "osaka"),
     share("mixed-combo", "sh-japan", "japan-family", { display_name: "Japan family link" }),

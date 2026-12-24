@@ -100,7 +100,7 @@ function jiancaiPreview(keptCount: number) {
 
 /** Shaped like the owner's actual deployment, names included.
  *  The names matter: real records carry CJK ("建材市场") and long hyphenated
- *  ids ("openjobs-host-trojan"), and a row tuned only against "Home nodes"
+ *  ids ("workshop-host-trojan"), and a row tuned only against "Home nodes"
  *  hides every truncation and line-height bug those produce. The fetch
  *  bookkeeping spans its three states too, one sub with traffic, one whose last
  *  refresh failed, one never fetched, so the row status has something to say. */
@@ -121,8 +121,8 @@ function cannedRecords(): StoredRecord[] {
     last_fetch_ok: true,
   },
   {
-    id: "openjobs-host",
-    name: "openjobs-host",
+    id: "workshop-host",
+    name: "workshop-host",
     tags: ["paid"],
     source: "remote",
     // A real provider link: the token rides in the query string, which is
@@ -141,15 +141,15 @@ function cannedRecords(): StoredRecord[] {
     userinfo: "upload=3221225472; download=25769803776; total=536870912000; expire=1893456000",
   },
   {
-    id: "openjobs-host-trojan",
-    name: "openjobs-host-trojan",
+    id: "workshop-host-trojan",
+    name: "workshop-host-trojan",
     tags: ["paid"],
     source: "remote",
     url: "https://example.invalid/broken",
     process: [],
     last_fetch_at: new Date(Date.now() - 26 * 3600 * 1000).toISOString(),
     last_fetch_ok: false,
-    last_error: 'subscription "openjobs-host-trojan" provider returned status 503',
+    last_error: 'subscription "workshop-host-trojan" provider returned status 503',
     userinfo: "upload=1073741824; download=10737418240; total=107374182400",
   },
   {
@@ -177,22 +177,22 @@ function cannedRecords(): StoredRecord[] {
     process: [],
   },
   {
-    id: "merge-cd-openjobs",
+    id: "merge-ta-workshop",
     kind: "collection",
-    name: "merge-cd-openjobs",
+    name: "merge-ta-workshop",
     tags: ["home"],
-    members: ["cdcd-self-host", "openjobs-host"],
+    members: ["cdcd-self-host", "workshop-host"],
     member_tags: ["backup"],
     failure_mode: "strict",
     target: "Clash",
     process: [{ type: "Remove Duplicate Filter" }, { type: "Sort Operator", args: { value: "asc" } }],
   },
   {
-    id: "merge-openjobs",
+    id: "merge-workshop",
     kind: "collection",
-    name: "merge-openjobs",
+    name: "merge-workshop",
     tags: ["paid"],
-    members: ["openjobs-host", "openjobs-host-trojan"],
+    members: ["workshop-host", "workshop-host-trojan"],
     member_tags: [],
     failure_mode: "skip",
     target: "",
@@ -205,7 +205,7 @@ function cannedRecords(): StoredRecord[] {
     tags: ["phone"],
     source: "local",
     file_type: "config",
-    node_source: "merge-cd-openjobs",
+    node_source: "merge-ta-workshop",
     content: [
       "mixed-port: 7890",
       "mode: rule",
@@ -237,13 +237,13 @@ function cannedRecords(): StoredRecord[] {
     tags: ["phone"],
     source: "local",
     file_type: "script",
-    node_source: "merge-cd-openjobs",
+    node_source: "merge-ta-workshop",
     query_params: ["enhanced-mode"],
     arguments: { "enhanced-mode": "fake-ip" },
     content: [
       "// Builds the whole document from the node source.",
       "const proxies = await produceArtifact({",
-      '  type: "collection", name: "merge-cd-openjobs",',
+      '  type: "collection", name: "merge-ta-workshop",',
       '  platform: "ClashMeta", produceType: "internal",',
       "});",
       "const mode = ($options && $options[\"enhanced-mode\"]) || $arguments[\"enhanced-mode\"];",
@@ -269,7 +269,7 @@ function cannedRecords(): StoredRecord[] {
     tags: ["tablet", "backup"],
     source: "local",
     file_type: "config",
-    node_source: "merge-cd-openjobs",
+    node_source: "merge-ta-workshop",
     content: [
       "mixed-port: 7890",
       "mode: rule",
@@ -294,34 +294,34 @@ function cannedShares(records: StoredRecord[]): ShareRow[] {
       {
         subscription_id: records[0]?.id ?? "sub-1",
         share_id: "sh-dev",
-        slug: "cd-self",
+        slug: "team-a-self",
         enabled: true,
         default_format: "plain",
-        path: "/sub/cd-self/devtokendevtokendevtokendevtoken",
-        url: "https://lattice.example/sub/cd-self/devtokendevtokendevtokendevtoken",
+        path: "/sub/team-a-self/devtokendevtokendevtokendevtoken",
+        url: "https://lattice.example/sub/team-a-self/devtokendevtokendevtokendevtoken",
       },
       {
         // A second share on the same record, switched off: the Shares lens
         // and the Published column have to tell "disabled" from "expired".
         subscription_id: records[0]?.id ?? "sub-1",
         share_id: "sh-dev-off",
-        slug: "cd-self-old",
+        slug: "team-a-self-old",
         enabled: false,
         default_format: "plain",
         expires_at: new Date(Date.now() + 30 * 86400 * 1000).toISOString(),
-        path: "/sub/cd-self-old/oldtokenoldtokenoldtokenoldtokenol",
-        url: "https://lattice.example/sub/cd-self-old/oldtokenoldtokenoldtokenoldtokenol",
+        path: "/sub/team-a-self-old/oldtokenoldtokenoldtokenoldtokenol",
+        url: "https://lattice.example/sub/team-a-self-old/oldtokenoldtokenoldtokenoldtokenol",
       },
       {
         // Enabled but past its expiry: reachable in the list, dead to a client.
-        subscription_id: "openjobs-host",
+        subscription_id: "workshop-host",
         share_id: "sh-dev-expired",
-        slug: "openjobs",
+        slug: "workshop",
         enabled: true,
         default_format: "clash",
         expires_at: new Date(Date.now() - 3 * 86400 * 1000).toISOString(),
-        path: "/sub/openjobs/expiredtokenexpiredtokenexpiredtok",
-        url: "https://lattice.example/sub/openjobs/expiredtokenexpiredtokenexpiredtok",
+        path: "/sub/workshop/expiredtokenexpiredtokenexpiredtok",
+        url: "https://lattice.example/sub/workshop/expiredtokenexpiredtokenexpiredtok",
       },
       {
         // A published FILE too. Without one the file sheet's link branch is
@@ -340,10 +340,10 @@ function cannedShares(records: StoredRecord[]): ShareRow[] {
         // longer than the Nodes column the shares row used to reuse.
         subscription_id: records[0]?.id ?? "sub-1",
         share_id: "sh-dev-ask",
-        slug: "cd-ask",
+        slug: "team-a-ask",
         enabled: true,
-        path: "/sub/cd-ask/asktokenasktokenasktokenasktokenas",
-        url: "https://lattice.example/sub/cd-ask/asktokenasktokenasktokenasktokenas",
+        path: "/sub/team-a-ask/asktokenasktokenasktokenasktokenas",
+        url: "https://lattice.example/sub/team-a-ask/asktokenasktokenasktokenasktokenas",
       },
   ];
 }
@@ -665,7 +665,7 @@ const HANDLERS: Record<string, (payload: any) => unknown> = {
     const found = records.find((r) => r.id === subscription_id);
     if (!found) throw new Error(`subscription "${subscription_id}" was not found`);
     found.last_fetch_at = new Date().toISOString();
-    if (found.id === "openjobs-host-trojan") {
+    if (found.id === "workshop-host-trojan") {
       // A provider that is down stays down. The failure path needs a record
       // that reaches it every time, or it is never seen.
       found.last_fetch_ok = false;
@@ -682,7 +682,7 @@ const HANDLERS: Record<string, (payload: any) => unknown> = {
     // The harness records the outcome the way the backend does, so a refresh
     // moves the row's status instead of only flashing a banner.
     found.last_fetch_at = new Date().toISOString();
-    if (found.id === "openjobs-host-trojan") {
+    if (found.id === "workshop-host-trojan") {
       found.last_fetch_ok = false;
       found.last_error = `subscription "${found.id}" provider returned status 503`;
       throw new Error(found.last_error);
@@ -773,7 +773,7 @@ const HANDLERS: Record<string, (payload: any) => unknown> = {
    */
   "subscription/render": ({ subscription_id, target, ua_class, options }) => {
     const found = records.find((r) => r.id === subscription_id);
-    if (found?.id === "openjobs-host-trojan") {
+    if (found?.id === "workshop-host-trojan") {
       throw new Error(`subscription "${found.id}" provider returned status 503`);
     }
     if (found?.kind === "file") {

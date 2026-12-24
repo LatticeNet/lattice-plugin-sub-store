@@ -51,7 +51,7 @@ Subscriptions, list state, one row expanded, panel closed:
 | +--------------------------------------------------------------------------------+ |
 | |   NAME               KIND   NODES  PUBLISHED        REFRESH     ACTIONS        | |  thead 32px, label role
 | |--------------------------------------------------------------------------------| |  hairline
-| |   provider-a         sub    142    cd-self   ok     2h ago      [.][.][.]  v   | |  row 40px
+| |   provider-a         sub    142    team-a-self   ok     2h ago      [.][.][.]  v   | |  row 40px
 | |--------------------------------------------------------------------------------| |
 | | | imported-file      sub     37    none             -           [.][.][.]  ^   | |  lit row: 2px accent left rule, surface-2
 | | |  chain  source -> rename -> filter        dropped 3     [Run]  [Explain]      | |  inline expansion, z10, surface-2,
@@ -116,11 +116,11 @@ Shares lens:
 | PANEL                                                                              |
 | | RECORD          SHARE                    FORMAT   EXPIRES      STATE   ACTIONS   |
 | |----------------------------------------------------------------------------------|
-| | provider-a      /sub/cd-self/••••••••    clash    never        ok      Copy link · Rotate · Pause  |
+| | provider-a      /sub/team-a-self/••••••••    clash    never        ok      Copy link · Rotate · Pause  |
 | | imported-file   /sub/imported/••••••••   default  2026-08-30   expired Renew · Rotate · Delete     |
 | | all-lines       /sub/net-all/••••••••    default  never        ok      Copy link · Rotate · Pause  |
 +------------------------------------------------------------------------------------+
-| Link for provider-a   [ https://lattice.example/sub/cd-self/…  ]   [Dismiss]        |  manual-copy strip, only after a refused copy
+| Link for provider-a   [ https://lattice.example/sub/team-a-self/…  ]   [Dismiss]        |  manual-copy strip, only after a refused copy
 +------------------------------------------------------------------------------------+
 ```
 
@@ -513,4 +513,4 @@ These are not decided here. Each changes the outcome and is the operator's to ma
 
 ## 10. What this brief did not verify
 
-The remount on return from the host share page is inferred from `PluginFrameHost` living only under `PluginView.vue:351` with a route-keyed frame; it was not driven. The harness being themeless is inferred from grep, not from rendering. Whether Tailwind emits the `@theme inline` radius variables was read from an existing build of another worktree, not from a build of `origin/integration` at 3b7127f, and the two-probe check in section 4.2 is the first Gate 2 item. No live GET was made in this pass; the production state cited in the map (server a88, sub-store alpha.31, one live share `cd-self`) is the map's, not this document's. PROGRAM.md's production truth section (lines 30-60) is stale on the server tag and both plugin versions and should be refreshed by whoever next touches it; that is a documentation fix outside this lane.
+The remount on return from the host share page is inferred from `PluginFrameHost` living only under `PluginView.vue:351` with a route-keyed frame; it was not driven. The harness being themeless is inferred from grep, not from rendering. Whether Tailwind emits the `@theme inline` radius variables was read from an existing build of another worktree, not from a build of `origin/integration` at 3b7127f, and the two-probe check in section 4.2 is the first Gate 2 item. No live GET was made in this pass; the production state cited in the map (server a88, sub-store alpha.31, one live share `team-a-self`) is the map's, not this document's. PROGRAM.md's production truth section (lines 30-60) is stale on the server tag and both plugin versions and should be refreshed by whoever next touches it; that is a documentation fix outside this lane.

@@ -224,16 +224,16 @@ describe("one reader of capabilities, one row menu, one delete prompt", () => {
 
   it("names the records a delete breaks and keeps them out of the names", () => {
     const items = [
-      record({ id: "a", name: "openjobs-host" }),
-      record({ id: "c", name: "merge-openjobs", kind: KIND_COLLECTION, members: ["a"] }),
-      record({ id: "f", name: "for-openjobs-loon", kind: KIND_FILE, node_source: "a" }),
+      record({ id: "a", name: "workshop-host" }),
+      record({ id: "c", name: "merge-workshop", kind: KIND_COLLECTION, members: ["a"] }),
+      record({ id: "f", name: "for-workshop-loon", kind: KIND_FILE, node_source: "a" }),
       record({ id: "b", name: "alone" }),
     ];
     const breaking = deletePrompt(["a"], items);
-    expect(breaking.names).toEqual(["openjobs-host"]);
+    expect(breaking.names).toEqual(["workshop-host"]);
     expect(breaking.consequences).toEqual([
-      "merge-openjobs  (combination, loses a member)",
-      "for-openjobs-loon  (file, loses its node source)",
+      "merge-workshop  (combination, loses a member)",
+      "for-workshop-loon  (file, loses its node source)",
     ]);
     expect(breaking.title).toContain("2 other records in this store point at it");
     const quiet = deletePrompt(["b"], items);
@@ -245,10 +245,10 @@ describe("one reader of capabilities, one row menu, one delete prompt", () => {
 
   it("names the live shares a delete changes, and asks for the name when one record breaks one", () => {
     const items = [
-      record({ id: "a", name: "openjobs-host" }),
+      record({ id: "a", name: "workshop-host" }),
       record({ id: "b", name: "cdcd-self-host" }),
-      record({ id: "c", name: "merge-openjobs", kind: KIND_COLLECTION, members: ["a", "b"] }),
-      record({ id: "f", name: "for-openjobs-loon", kind: KIND_FILE, node_source: "a" }),
+      record({ id: "c", name: "merge-workshop", kind: KIND_COLLECTION, members: ["a", "b"] }),
+      record({ id: "f", name: "for-workshop-loon", kind: KIND_FILE, node_source: "a" }),
       record({ id: "g", name: "for-cdcd-loon", kind: KIND_FILE, node_source: "c" }),
       record({ id: "h", name: "for-idle", kind: KIND_FILE, node_source: "b" }),
     ];
@@ -270,9 +270,9 @@ describe("one reader of capabilities, one row menu, one delete prompt", () => {
     const source = deletePrompt(["a"], items, shares);
     expect(source.served).toEqual([
       "/cdcd serves fewer nodes: it publishes for-cdcd-loon, which draws from what is deleted",
-      "/loon stops serving: it publishes for-openjobs-loon, which loses its node source",
+      "/loon stops serving: it publishes for-workshop-loon, which loses its node source",
     ]);
-    expect(source.confirmText).toBe("openjobs-host");
+    expect(source.confirmText).toBe("workshop-host");
     // Disabled and expired shares already serve nothing: no line, no typing.
     const idle = deletePrompt(["h"], items, shares);
     expect(idle.served).toEqual([]);

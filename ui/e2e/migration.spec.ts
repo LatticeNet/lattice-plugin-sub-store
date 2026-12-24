@@ -336,8 +336,8 @@ for (const viewport of VIEWPORTS) {
 
       test("an identity on a non-fleet record buys nothing: Clear identity through a plan", async ({ page }) => {
         await openPlans(page, { theme });
-        await expect(row(page, "openjobs-host").getByTestId("record-darkened")).toHaveText(m.plans.darkenedCell(1));
-        await runAction(page, "openjobs-host", "share-identities");
+        await expect(row(page, "workshop-host").getByTestId("record-darkened")).toHaveText(m.plans.darkenedCell(1));
+        await runAction(page, "workshop-host", "share-identities");
         await expect(decision(page, "sh-oj-bob").getByTestId("share-darkened")).toContainText("bob-phone");
         await decision(page, "sh-oj-bob").getByTestId("share-clear").check();
         await next(page);

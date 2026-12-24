@@ -5,7 +5,7 @@ import { publishStateFor, refreshStateFor, shareStateOf } from "./shareState";
 
 const NOW = Date.parse("2026-09-02T05:00:00Z");
 const share = (over: Partial<SubStoreShareRow>): SubStoreShareRow => ({
-  subscription_id: "cdcd-self-host", share_id: "sh-1", slug: "cd-self", enabled: true, path: "/sub/cd-self/tok", ...over,
+  subscription_id: "cdcd-self-host", share_id: "sh-1", slug: "team-a-self", enabled: true, path: "/sub/team-a-self/tok", ...over,
 });
 const item = (over: Partial<SubscriptionListItem>): SubscriptionListItem => ({
   id: "r", kind: "subscription", name: "r", has_url: false, has_inline_content: true, step_count: 0, disabled_step_count: 0, imported: false, ...over,
@@ -15,18 +15,18 @@ describe("publishStateFor", () => {
   it("says the list is unread, then not published, then names the live slug", () => {
     expect(publishStateFor(undefined, "cdcd-self-host").label).toBe("not read");
     expect(publishStateFor([], "cdcd-self-host")).toMatchObject({ tone: "neutral", label: "not published" });
-    const live = publishStateFor([share({}), share({ share_id: "sh-2", slug: "cd-self-2", subscription_id: "other" })], "cdcd-self-host", NOW);
-    expect(live).toMatchObject({ tone: "ok", label: "/cd-self", slug: "cd-self" });
+    const live = publishStateFor([share({}), share({ share_id: "sh-2", slug: "team-a-self-2", subscription_id: "other" })], "cdcd-self-host", NOW);
+    expect(live).toMatchObject({ tone: "ok", label: "/team-a-self", slug: "team-a-self" });
     expect(live.shares).toHaveLength(1);
   });
 
   it("warns when every share is disabled or expired, and prefers a live one when any is", () => {
-    expect(publishStateFor([share({ enabled: false })], "cdcd-self-host", NOW)).toMatchObject({ tone: "warn", label: "/cd-self disabled" });
-    expect(publishStateFor([share({ expires_at: "2026-09-01T00:00:00Z" })], "cdcd-self-host", NOW)).toMatchObject({ tone: "warn", label: "/cd-self expired" });
-    const mixed = publishStateFor([share({ enabled: false }), share({ share_id: "sh-2", slug: "cd-self-live" })], "cdcd-self-host", NOW);
-    expect(mixed).toMatchObject({ tone: "ok", label: "/cd-self-live" });
+    expect(publishStateFor([share({ enabled: false })], "cdcd-self-host", NOW)).toMatchObject({ tone: "warn", label: "/team-a-self disabled" });
+    expect(publishStateFor([share({ expires_at: "2026-09-01T00:00:00Z" })], "cdcd-self-host", NOW)).toMatchObject({ tone: "warn", label: "/team-a-self expired" });
+    const mixed = publishStateFor([share({ enabled: false }), share({ share_id: "sh-2", slug: "team-a-self-live" })], "cdcd-self-host", NOW);
+    expect(mixed).toMatchObject({ tone: "ok", label: "/team-a-self-live" });
     // The slug, never the path: the path carries the token.
-    expect(mixed.title).toBe("Served at /cd-self-live.");
+    expect(mixed.title).toBe("Served at /team-a-self-live.");
   });
 });
 
@@ -47,7 +47,7 @@ describe("refreshStateFor", () => {
 
 describe("one share's own verdict", () => {
   const now = Date.parse("2026-09-02T04:00:00Z");
-  const base = { subscription_id: "s", share_id: "x", slug: "cd", path: "/sub/cd/tok" };
+  const base = { subscription_id: "s", share_id: "x", slug: "team-a", path: "/sub/cd/tok" };
 
   it("is live only when enabled and not past its expiry", () => {
     expect(shareStateOf({ ...base, enabled: true }, now)).toMatchObject({ tone: "ok", label: "live" });

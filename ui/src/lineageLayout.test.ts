@@ -45,7 +45,7 @@ describe("production keeps the map it had", () => {
   it("folds no source or combination, folds files by person, and hides nothing", () => {
     expect(layout.columns.source.map((item) => item.kind)).toEqual(["node", "node", "node", "node", "node"]);
     expect(layout.columns.combination).toHaveLength(2);
-    expect(layout.columns.file.filter((item) => item.kind === "group").map((item) => item.label)).toEqual(["for-cdcd-*", "for-openjobs-*"]);
+    expect(layout.columns.file.filter((item) => item.kind === "group").map((item) => item.label)).toEqual(["for-cdcd-*", "for-workshop-*"]);
     expect(Object.values(layout.hidden)).toEqual([0, 0, 0, 0]);
   });
 
@@ -61,7 +61,7 @@ describe("a short column is never folded", () => {
   it("keeps the failing store's three combinations apart, so the broken one shows", () => {
     const layout = layoutLineage(lineageOf(failingFixture()), rest());
     expect(layout.columns.combination.map((item) => item.kind)).toEqual(["node", "node", "node"]);
-    expect(layout.columns.combination.map((item) => item.label)).toContain("merge-openjobs");
+    expect(layout.columns.combination.map((item) => item.label)).toContain("merge-workshop");
   });
 });
 
